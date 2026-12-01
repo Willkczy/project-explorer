@@ -1,0 +1,5 @@
+**
+!pyproject.toml
+!uv.lock
+!src/project_explorer/__init__.py
+!src/project_explorer/core/*.py

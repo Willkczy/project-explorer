@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "name": "my-project",
+  "allowed_directories": ["src"],
+  "allowed_files": ["README.md", "pyproject.toml", "docs/ARCHITECTURE.md"],
+  "allowed_extensions": [".py", ".pyi", ".ts", ".tsx", ".js", ".jsx", ".css", ".html"],
+  "excluded_directories": ["data", "uploads", "logs", "tests", "fixtures"],
+  "allowed_refs": [],
+  "show_all_names": false,
+  "allow_worktrees": false
+}

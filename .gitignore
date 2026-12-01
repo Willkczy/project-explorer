@@ -1,0 +1,50 @@
+# Python environments and bytecode
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Test, analysis, coverage, and build output
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage/
+build/
+dist/
+*.egg-info/
+
+# Local environment settings and credentials
+.env
+.env.*
+.aws/
+.ssh/
+.npmrc
+.pypirc
+.netrc
+secrets/
+credentials/
+secrets.*
+credentials.*
+id_rsa
+id_ed25519
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+
+# Local logs and macOS metadata
+*.log
+.DS_Store
+
+# Project state kept inside a checkout (PROJECT_EXPLORER_HOME), and demo data from older layouts
+.local/
+.demo/
+
+# Real per-project policies stay local; commit only *.example.json templates
+policies/*.json
+!policies/*.example.json
