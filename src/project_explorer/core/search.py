@@ -84,7 +84,8 @@ def _run_rg(needle: str, data: bytes, deadline: float, flags=("--ignore-case",))
             if not success:
                 try:
                     os.killpg(process.pid, signal.SIGKILL)
-                except ProcessLookupError:
+                except (ProcessLookupError, PermissionError):
+                    # macOS answers EPERM, not ESRCH, when ripgrep has exited and is not reaped yet.
                     pass
             try:
                 process.wait(timeout=1)

@@ -179,6 +179,23 @@ class SearchRaceTests(unittest.TestCase):
         self.assertEqual(spawn.call_args.args[0][-1], "-")
         self.assertTrue(spawn.call_args.kwargs["start_new_session"])
 
+    def test_a_capped_search_survives_ripgrep_having_already_exited(self):
+        # macOS refuses to signal a group whose only process has exited and is not reaped yet.
+        real_killpg = os.killpg
+
+        def killed_then_refused(group, sent):
+            real_killpg(group, sent)
+            raise PermissionError(1, "Operation not permitted")
+
+        with (
+            patch.object(self.search.os, "killpg", side_effect=killed_then_refused) as kill,
+            patch.object(self.search, "MAX_OUTPUT_BYTES", 1024),
+        ):
+            output, capped = self.search._run_rg("needle", b"needle\n" * 10000, time.monotonic() + 5)
+        self.assertTrue(capped)
+        self.assertLessEqual(len(output), 1024)
+        kill.assert_called_once()
+
     def test_timeout_reaps_process_and_closes_pipes(self):
         real_popen = subprocess.Popen
         started = []
